@@ -356,7 +356,7 @@ Outros guias:
 
 <div align="center">
 
-Desenvolvido por **SEU NOME** · Sprint 04 · Implantação e Documentação de Sistemas
+Desenvolvido por **MARCELLE NOVAES** · Sprint 04 · Implantação e Documentação de Sistemas
 
 <img src="EliteWaySchool.API/wwwroot/img/logo.jpg" width="48">
 
