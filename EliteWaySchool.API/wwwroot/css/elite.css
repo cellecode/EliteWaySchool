@@ -1,0 +1,205 @@
+/* =========================================================
+   Elite Way School - Tema Bootstrap (branco, vermelho, azul marinho)
+   Cores tiradas da logo da escola
+   ========================================================= */
+:root {
+    --ews-navy: #0b0b45;
+    --ews-navy-escuro: #06062e;
+    --ews-red: #d10a10;
+    --ews-red-escuro: #a8070c;
+    --ews-white: #ffffff;
+    --ews-cinza: #f4f5fa;
+    /* Sobrescreve as cores padrão do Bootstrap */
+    --bs-primary: var(--ews-navy);
+    --bs-primary-rgb: 11, 11, 69;
+    --bs-danger: var(--ews-red);
+    --bs-danger-rgb: 209, 10, 16;
+    --bs-link-color: var(--ews-navy);
+    --bs-link-hover-color: var(--ews-red);
+    --bs-body-bg: var(--ews-cinza);
+}
+
+body {
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    background-color: var(--ews-cinza);
+    min-height: 100vh;
+}
+
+/* ---------- Botões ---------- */
+.btn-primary {
+    --bs-btn-bg: var(--ews-navy);
+    --bs-btn-border-color: var(--ews-navy);
+    --bs-btn-hover-bg: var(--ews-navy-escuro);
+    --bs-btn-hover-border-color: var(--ews-navy-escuro);
+    --bs-btn-active-bg: var(--ews-navy-escuro);
+    --bs-btn-disabled-bg: var(--ews-navy);
+}
+
+.btn-danger {
+    --bs-btn-bg: var(--ews-red);
+    --bs-btn-border-color: var(--ews-red);
+    --bs-btn-hover-bg: var(--ews-red-escuro);
+    --bs-btn-hover-border-color: var(--ews-red-escuro);
+    --bs-btn-active-bg: var(--ews-red-escuro);
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--ews-navy);
+    --bs-btn-border-color: var(--ews-navy);
+    --bs-btn-hover-bg: var(--ews-navy);
+    --bs-btn-hover-border-color: var(--ews-navy);
+}
+
+/* ---------- Barra superior ---------- */
+.navbar-ews {
+    background-color: var(--ews-navy);
+    border-bottom: 5px solid var(--ews-red);
+}
+
+    .navbar-ews .navbar-brand img {
+        height: 44px;
+        background: var(--ews-white);
+        border-radius: 6px;
+        padding: 2px;
+    }
+
+.faixa-ews {
+    height: 6px;
+    background: linear-gradient(90deg, var(--ews-navy) 0 50%, var(--ews-red) 50% 100%);
+}
+
+/* ---------- Login ---------- */
+.login-fundo {
+    background: linear-gradient(135deg, var(--ews-navy) 0 50%, var(--ews-red) 50% 100%);
+}
+
+.login-card {
+    max-width: 420px;
+    border: none;
+    border-top: 6px solid var(--ews-red);
+    border-radius: 14px;
+}
+
+    .login-card .logo {
+        width: 120px;
+    }
+
+/* ---------- Cards e tabela ---------- */
+.card-ews {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(11, 11, 69, 0.08);
+}
+
+.card-resumo {
+    border-left: 6px solid var(--ews-navy);
+}
+
+    .card-resumo.vermelho {
+        border-left-color: var(--ews-red);
+    }
+
+.table-ews thead th {
+    background-color: var(--ews-navy);
+    color: var(--ews-white);
+    border-bottom: 3px solid var(--ews-red);
+    white-space: nowrap;
+}
+
+.table-ews tbody tr:hover {
+    background-color: rgba(209, 10, 16, 0.04);
+}
+
+.titulo-secao {
+    color: var(--ews-navy);
+    font-weight: 700;
+}
+
+    .titulo-secao span {
+        color: var(--ews-red);
+    }
+
+/* ---------- Modal ---------- */
+.modal-header-ews {
+    background-color: var(--ews-navy);
+    color: var(--ews-white);
+    border-bottom: 4px solid var(--ews-red);
+}
+
+    .modal-header-ews .btn-close {
+        filter: invert(1);
+    }
+
+footer {
+    color: #6c6f8a;
+    font-size: 0.85rem;
+}
+
+/* ---------- Abas (página de cadastros) ---------- */
+.nav-tabs-ews {
+    border-bottom: none;
+}
+
+    .nav-tabs-ews .nav-link {
+        color: var(--ews-navy);
+        font-weight: 600;
+        border: none;
+        border-top: 4px solid transparent;
+        border-radius: 10px 10px 0 0;
+    }
+
+        .nav-tabs-ews .nav-link:hover {
+            color: var(--ews-red);
+        }
+
+        .nav-tabs-ews .nav-link.active {
+            color: var(--ews-red);
+            background-color: var(--ews-white);
+            border-top-color: var(--ews-red);
+        }
+
+.aba-conteudo-ews {
+    border-top-left-radius: 0;
+}
+
+/* Cartões, campos e janelas sempre brancos sobre o fundo cinza */
+.card-ews,
+.modal-content,
+.form-control,
+.form-select {
+    background-color: var(--ews-white);
+}
+
+/* ---------- Fotos dos alunos ---------- */
+.foto-aluno,
+.foto-aluno-grande {
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--ews-red);
+    flex-shrink: 0;
+}
+
+.foto-aluno {
+    width: 42px;
+    height: 42px;
+}
+
+.foto-aluno-grande {
+    width: 72px;
+    height: 72px;
+    border-width: 3px;
+}
+
+.foto-iniciais {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--ews-navy);
+    color: var(--ews-white);
+    font-weight: 700;
+    font-size: 0.85rem;
+}
+
+.foto-aluno-grande.foto-iniciais {
+    font-size: 1.4rem;
+}

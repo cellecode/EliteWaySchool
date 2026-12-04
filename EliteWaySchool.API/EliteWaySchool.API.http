@@ -1,0 +1,59 @@
+@host = http://localhost:5237
+@token = COLE_AQUI_O_TOKEN_DO_LOGIN
+
+### Saúde da aplicação
+GET {{host}}/health
+
+### Registrar usuário
+POST {{host}}/api/Auth/registrar
+Content-Type: application/json
+
+{ "usuario": "secretaria", "senha": "Elite@2026" }
+
+### Login (copie o token da resposta para a variável @token)
+POST {{host}}/api/Auth/login
+Content-Type: application/json
+
+{ "usuario": "secretaria", "senha": "Elite@2026" }
+
+### Cadastrar disciplina
+POST {{host}}/api/Disciplinas
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "nome": "Matemática", "cargaHoraria": 80 }
+
+### Cadastrar professor
+POST {{host}}/api/Professores
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "nome": "Carlos Andrade", "email": "carlos@elitewayschool.com", "cpf": "111.222.333-44", "dataNascimento": "1985-03-10", "formacao": "Licenciatura em Matemática" }
+
+### Cadastrar turma (professor 1:N turmas)
+POST {{host}}/api/Turmas
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "nome": "1º Ano A", "anoLetivo": 2026, "turno": "Matutino", "professorId": 1, "disciplinaId": 1 }
+
+### Cadastrar aluno
+POST {{host}}/api/Alunos
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "nome": "Ana Souza", "email": "ana@elitewayschool.com", "cpf": "555.666.777-88", "dataNascimento": "2010-07-21", "matricula": "EWS2026001" }
+
+### Lançar nota (aluno 1:N notas)
+# Obs.: o aluno recebeu Id 2 porque alunos e professores dividem a tabela "pessoas"
+POST {{host}}/api/Notas
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "alunoId": 2, "disciplinaId": 1, "bimestre": 1, "valor": 8.5 }
+
+### REGRA DE NEGÓCIO: média e situação do aluno
+GET {{host}}/api/Alunos/2/media
+
+### Listar alunos (com média e situação)
+GET {{host}}/api/Alunos
